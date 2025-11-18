@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoadConnect Pro - Premium Freight Dispatch Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.8), rgba(42, 82, 152, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><path fill="%232a5298" d="M0 300L50 275L100 250L150 275L200 300L250 275L300 250L350 275L400 300L450 275L500 250L550 275L600 300L650 275L700 250L750 275L800 300L850 275L900 250L950 275L1000 300L1050 275L1100 250L1150 275L1200 300V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s;
+        }
+
+        .cta-button {
+            background: #ffd700;
+            color: #1e3c72;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #f8f9fa;
+            padding: 60px 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-box h3 {
+            font-size: 3rem;
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 4px solid #2a5298;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 80px 2rem;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #ffd700;
+            color: #1e3c72;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* Business Model */
+        .business-model {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .business-model h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .model-card {
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-top: 4px solid #ffd700;
+        }
+
+        .model-card h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+
+        .model-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .model-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .model-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Resources Section */
+        .resources {
+            background: #f8f9fa;
+            padding: 80px 2rem;
+        }
+
+        .resources-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .resources h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .resource-category {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .resource-category h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #ffd700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #2a5298;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd700 0%, #ffd700 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 90%;
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                🚛 LoadConnect Pro
+            </div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#business-model">Business Model</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Premium Freight Dispatch Services</h1>
+        <p>Connecting Truckers with High-Paying Loads Across North America</p>
+        <a href="#contact" class="cta-button">Get Started Today</a>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-box">
+            <h3>500+</h3>
+            <p>Active Truck Drivers</p>
+        </div>
+        <div class="stat-box">
+            <h3>$150-500</h3>
+            <p>Average Commission Per Load</p>
+        </div>
+        <div class="stat-box">
+            <h3>24/7</h3>
+            <p>Dispatch Support</p>
+        </div>
+        <div class="stat-box">
+            <h3>100+</h3>
+            <p>Daily Load Opportunities</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Load Board Management</h3>
+                <p>We monitor multiple premium load boards 24/7 including DAT, Truckstop.com, and 123Loadboard to find the best paying loads for your truck.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤝</div>
+                <h3>Negotiation & Booking</h3>
+                <p>Our experienced dispatchers negotiate the best rates and handle all booking procedures, ensuring maximum profitability for every haul.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📞</div>
+                <h3>24/7 Dispatch Support</h3>
+                <p>Round-the-clock support for our truckers. We handle communications with shippers, brokers, and receivers so you can focus on driving.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Complete Documentation</h3>
+                <p>We manage all paperwork, rate confirmations, BOLs, and ensure smooth operations from pickup to delivery.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Payment Management</h3>
+                <p>We track payments, follow up on invoices, and ensure you get paid on time for every load delivered.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛣️</div>
+                <h3>Route Optimization</h3>
+                <p>Strategic load planning to minimize deadhead miles and maximize your earning potential across North America.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Load Discovery</h3>
+                <p>We continuously monitor premium load boards and private networks for high-paying freight opportunities.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Match & Connect</h3>
+                <p>Our dispatchers match available loads with registered truckers based on location, equipment, and preferences.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Negotiate Rates</h3>
+                <p>We negotiate the best possible rates with shippers and brokers, ensuring profitable hauls for our truckers.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Book & Dispatch</h3>
+                <p>Once agreed, we handle all booking, documentation, and provide complete dispatch support throughout the journey.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>Earn Commission</h3>
+                <p>We earn our commission (10-15%) only when you successfully deliver the load and get paid.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section id="business-model" class="business-model">
+        <h2>Business Model & Revenue Streams</h2>
+        <div class="model-grid">
+            <div class="model-card">
+                <h3>💼 Commission-Based</h3>
+                <ul>
+                    <li>10-15% per successful load</li>
+                    <li>Average $150-500 per load</li>
+                    <li>No upfront fees for truckers</li>
+                    <li>Win-win partnership model</li>
+                </ul>
+            </div>
+            <div class="model-card">
+                <h3>📈 Scalability</h3>
+                <ul>
+                    <li>Start with 20-50 loads/month</li>
+                    <li>Scale to 100+ loads/month</li>
+                    <li>Grow trucker network organically</li>
+                    <li>Expand to multiple regions</li>
+                </ul>
+            </div>
+            <div class="model-card">
+                <h3>🎯 Target Market</h3>
+                <ul>
+                    <li>Owner-operators with 1-5 trucks</li>
+                    <li>Small fleet owners (5-20 trucks)</li>
+                    <li>Independent truckers in US & Canada</li>
+                    <li>Focus on dry van, reefer, flatbed</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+        <div class="resources-content">
+            <h2>Required Resources & Investment</h2>
+            
+            <div class="resource-category">
+                <h3>👥 Team Structure (Phase 1: Months 1-3)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Quantity</th>
+                            <th>Monthly Cost</th>
+                            <th>Key Responsibilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Operations Manager</td>
+                            <td>1</td>
+                            <td>$800-1,200</td>
+                            <td>Oversee operations, team management, strategy</td>
+                        </tr>
+                        <tr>
+                            <td>Dispatchers</td>
+                            <td>2-3</td>
+                            <td>$500-800 each</td>
+                            <td>Load searching, trucker contact, booking</td>
+                        </tr>
+                        <tr>
+                            <td>Sales Executive</td>
+                            <td>1</td>
+                            <td>$600-900</td>
+                            <td>Trucker recruitment, relationship building</td>
+                        </tr>
+                        <tr>
+                            <td>Admin/Data Entry</td>
+                            <td>1</td>
+                            <td>$400-600</td>
+                            <td>Documentation, database management</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Total Monthly: $3,800 - $6,500</strong></p>
+            </div>
+
+            <div class="resource-category">
+                <h3>💻 Software & Tools</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool/Software</th>
+                            <th>Monthly Cost</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DAT Load Board</td>
+                            <td>$150</td>
+                            <td>Premium load searching</td>
+                        </tr>
+                        <tr>
+                            <td>Truckstop.com</td>
+                            <td>$200</td>
+                            <td>Additional load sources</td>
+                        </tr>
+                        <tr>
+                            <td>123Loadboard</td>
+                            <td>$100</td>
+                            <td>Backup load board</td>
+                        </tr>
+                        <tr>
+                            <td>CRM Software</td>
+                            <td>$50-100</td>
+                            <td>Customer relationship management</td>
+                        </tr>
+                        <tr>
+                            <td>VoIP Phone System</td>
+                            <td>$50-100</td>
+                            <td>Business communications</td>
+                        </tr>
+                        <tr>
+                            <td>Office Internet</td>
+                            <td>$50-100</td>
+                            <td>High-speed connectivity</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Total Monthly: $600 - $750</strong></p>
+            </div>
+
+            <div class="resource-category">
+                <h3>⚖️ Legal & Compliance (One-time + Annual)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Requirement</th>
+                            <th>Cost</th>
+                            <th>Frequency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Business Registration</td>
+                            <td>$500-1,000</td>
+                            <td>One-time</td>
+                        </tr>
+                        <tr>
+                            <td>Freight Broker Authority (MC#)</td>
+                            <td>$300</td>
+                            <td>One-time</td>
+                        </tr>
+                        <tr>
+                            <td>Broker Bond ($75,000 required)</td>
+                            <td>$1,000-3,000</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Liability Insurance</td>
+                            <td>$2,000-5,000</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Legal Consultation</td>
+                            <td>$1,000-2,000</td>
+                            <td>One-time</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Initial Investment: $4,800 - $11,300</strong></p>
+            </div>
+
+            <div class="resource-category">
+                <h3>🖥️ Office Setup (One-time)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Computers/Laptops</td>
+                            <td>5</td>
+                            <td>$3,000-5,000</td>
+                        </tr>
+                        <tr>
+                            <td>Headsets (with mic)</td>
+                            <td>5</td>
+                            <td>$250</td>
+                        </tr>
+                        <tr>
+                            <td>Office Furniture</td>
+                            <td>-</td>
+                            <td>$1,000-2,000</td>
+                        </tr>
+                        <tr>
+                            <td>Office Space (if needed)</td>
+                            <td>-</td>
+                            <td>$500-1,500/month</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Total One-time: $4,250 - $7,250</strong></p>
+            </div>
+
+            <div class="resource-category">
+                <h3>💰 Total Investment Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Cost Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>One-time Setup Costs</strong></td>
+                            <td><strong>$9,050 - $18,550</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly Operating Costs</strong></td>
+                            <td><strong>$4,400 - $7,250</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>First 3 Months Total</strong></td>
+                            <td><strong class="highlight">$22,250 - $40,300</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="resource-category">
+                <h3>📊 Projected Revenue Timeline</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Loads/Month</th>
+                            <th>Revenue (15% avg)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Month 1-2 (Testing)</td>
+                            <td>10-15</td>
+                            <td>$1,500 - $2,250</td>
+                        </tr>
+                        <tr>
+                            <td>Month 3-6 (Growth)</td>
+                            <td>30-50</td>
+                            <td>$4,500 - $7,500</td>
+                        </tr>
+                        <tr>
+                            <td>Month 7-12 (Scale)</td>
+                            <td>100+</td>
+                            <td>$15,000+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Ready to Start Your Trucking BPO?</h2>
+        <div class="contact-form">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="interest">I'm interested in: *</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Select an option</option>
+                        <option value="starting">Starting a Dispatch Business</option>
+                        <option value="partnership">Partnership Opportunities</option>
+                        <option value="services">Using Your Services (Trucker)</option>
+                        <option value="investment">Investment Information</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                </div>
+                <button type="submit" class="cta-button">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 LoadConnect Pro. All rights reserved.</p>
+        <p>Connecting Truckers with Opportunities Across North America</p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+
+            // Here you would typically send this to a backend
+            console.log('Form submitted:', formData);
+            
+            // Show success message
+            alert('Thank you for your interest! We will contact you within 24 hours.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Animate stats on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-box, .service-card, .step, .model-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
